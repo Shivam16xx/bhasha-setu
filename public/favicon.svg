@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#2B3A67" />
+  <!-- Bridge arch motif -->
+  <path d="M12 44C18 30 46 30 52 44" stroke="#F4A340" stroke-width="5" stroke-linecap="round" />
+  <!-- Pillars / Books -->
+  <rect x="14" y="38" width="6" height="14" rx="2" fill="#FBF8F3" />
+  <rect x="44" y="38" width="6" height="14" rx="2" fill="#FBF8F3" />
+  <!-- Speech wave/bridge rays -->
+  <circle cx="32" cy="22" r="6" fill="#F4A340" />
+  <path d="M26 14C29 11 35 11 38 14" stroke="#FBF8F3" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M22 10C27 6 37 6 42 10" stroke="#F4A340" stroke-width="2" stroke-linecap="round" />
+</svg>
