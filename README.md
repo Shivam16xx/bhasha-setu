@@ -1,5 +1,12 @@
 # Bhasha Setu ("Language Bridge")
 
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-Powered-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styling-06B6D4?logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white)
+![PWA](https://img.shields.io/badge/Offline-PWA-orange)
+
 > **A Real-Time Multilingual Speech & Classroom Pedagogy Bridge for Primary Education (Classes 1–5)**  
 > Aligned with India's National Education Policy (NEP 2020).
 
@@ -18,35 +25,78 @@ Primary school teachers in India are frequently posted to classrooms where the s
 
 ---
 
-## 2. System Architecture
+## 2. Application Preview
 
-```mermaid
-graph TD
-    Teacher[Teacher: Speech / Typing] --> TransService[translationService.ts]
-    
-    subgraph Client Layer
-      TransService --> IDB[IndexedDB Cache: 50 Recent Phrases]
-      TransService --> WebSpeech[Web Speech API: SpeechRecognition & Synthesis]
-    end
+Bhasha Setu provides a simple, classroom-friendly interface designed to help teachers bridge language barriers and make learning more accessible.
 
-    subgraph Backend Services
-      TransService --> ExpressAPI[Node.js / Express REST API :3001]
-      ExpressAPI --> IndicTrans[AI4Bharat IndicTrans2 Pipeline / Pedagogical Engine]
-      ExpressAPI --> IndicWhisper[AI4Bharat IndicWhisper STT Abstraction]
-      ExpressAPI --> IndicTTS[AI4Bharat IndicTTS Abstraction]
-      ExpressAPI --> SchoolsDB[Pre-Seeded Government Schools & Districts]
-      ExpressAPI --> LessonsDB[Classroom Lessons Catalog Classes 1-5]
-    end
+### Landing Page
+![Bhasha Setu Landing Page](screenshots/landing-page.png)
 
-    subgraph Output
-      TransService --> DualDisplay[Simultaneous Dual Text & Phonetics]
-      TransService --> AutoAudio[Spoken Output in Student Mother Tongue]
-    end
-```
+### Live Classroom Translation
+![Live Translation Interface](screenshots/live-translation.png)
+
+### Multilingual Content Library
+![Content Library](screenshots/content-library.png)
+
+### Interactive Flashcard Mode
+![Flashcard Learning Mode](screenshots/flashcards.png)
 
 ---
 
-## 3. Technology Stack
+## 3. System Architecture
+
+
+```mermaid
+flowchart TD
+    Teacher["Teacher: Speech or Text Input"]
+
+    subgraph Frontend["Frontend - React + TypeScript"]
+        UI["Classroom Interface"]
+        TS["Translation Service"]
+        Speech["Browser Web Speech API"]
+        Cache["IndexedDB Offline Cache"]
+        SW["Service Worker"]
+    end
+
+    subgraph Backend["Backend - Node.js + Express"]
+        API["REST API"]
+        Engine["Translation and Pedagogical Logic"]
+        Lessons["Seeded Classroom Lessons"]
+        Schools["Seeded School Data"]
+    end
+
+    Provider["Optional External Translation Provider<br/>IndicTrans2 API"]
+
+    Output["Dual-Language Text Output"]
+    Audio["Spoken Language Output"]
+
+    Teacher --> UI
+    UI --> TS
+    TS --> Speech
+    TS <--> Cache
+    SW --> Cache
+    TS <--> API
+    API --> Engine
+    Engine --> Lessons
+    Engine --> Schools
+    Engine -. Optional integration .-> Provider
+    TS --> Output
+    TS --> Audio
+```
+### Architecture Notes
+
+- **Frontend:** React and TypeScript provide the teacher-facing classroom interface.
+- **Translation Service:** Acts as the central layer connecting the interface with speech capabilities, offline storage and backend APIs.
+- **Backend:** Express.js handles API requests and provides application services and seeded classroom data.
+- **Speech:** Browser Web Speech API provides speech recognition and spoken output, subject to browser and language support.
+- **Offline Support:** IndexedDB and the Service Worker support locally cached application resources and classroom content.
+- **External Integration:** IndicTrans2 can be configured through environment variables as an optional translation provider.
+
+**Note:** External AI services and Supabase connectivity require their respective configuration. The architecture diagram represents the application design, not a claim that every external service is currently connected.
+
+---
+
+## 4. Technology Stack
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS
 - **Design Tokens:** Deep Saffron/Amber (`#F4A340`), Indigo-Blue (`#2B3A67`), Soft Off-White (`#FBF8F3`), Rounded 12–16px, Minimum 48px Touch Targets
@@ -59,7 +109,53 @@ graph TD
 
 ---
 
-## 4. Complete Page Structure (15 Routes)
+## Project Structure
+
+```text
+bhasha-setu/
+│
+├── public/                  # Static assets and PWA files
+│   ├── favicon.svg
+│   ├── manifest.webmanifest
+│   └── sw.js
+│
+├── server/                  # Express backend
+│   ├── index.js
+│   └── seedData.js
+│
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── common/
+│   │   ├── flashcards/
+│   │   ├── illustrations/
+│   │   ├── layout/
+│   │   ├── library/
+│   │   └── translation/
+│   │
+│   ├── contexts/            # Application state contexts
+│   ├── hooks/               # Custom React hooks
+│   ├── i18n/                # Language configuration
+│   ├── pages/               # Application pages and routes
+│   ├── services/            # API, translation and storage services
+│   ├── types/               # TypeScript definitions
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+│
+├── screenshots/             # Application screenshots
+├── .env.example             # Environment variable template
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+├── tailwind.config.js
+├── tsconfig.json
+└── vite.config.ts
+```
+
+---
+
+## 5. Complete Page Structure (15 Routes)
 
 1. **`/` (Landing Page):** Problem vs solution comparison, NEP 2020 alignment badge, interactive demo preview, testimonials from government primary teachers, pricing teaser.
 2. **`/login` & `/signup`:** Teacher authentication, Google OAuth mock, and instant 1-click **Demo Teacher** and **Demo Coordinator** login buttons.
@@ -86,7 +182,7 @@ graph TD
 
 ---
 
-## 5. Local Setup & Execution
+## 6. Local Setup & Execution
 
 ### Prerequisites
 - Node.js v18+ (tested on Node v24.11.0)
@@ -130,7 +226,7 @@ npm run build
 
 ---
 
-## 6. Accessibility & Classroom Optimization
+## 7. Accessibility & Classroom Optimization
 
 - **Touch Targets:** All primary buttons and interactive selectors enforce a minimum 48px touch target (`touch-target`), with the primary microphone button exceeding 80px diameter.
 - **Visual Palette:** Deep saffron/amber (`#F4A340`) for pedagogical actions, indigo-blue (`#2B3A67`) for navigation, and soft off-white (`#FBF8F3`) background to reduce glare in classroom tablet environments.
